@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codebase-report"
+version = "0.1.0"
+description = "Scan a codebase with the Cursor SDK and write a Markdown or PDF report."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "cursor-sdk",
+    "markdown",
+    "xhtml2pdf",
+]
+
+[project.scripts]
+codebase-report = "codebase_report.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
